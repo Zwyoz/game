@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://c02m7flthfrsh"]
+
+[ext_resource type="Script" uid="uid://b8ftwsg7e7ph5" path="res://scripts/pelayan.gd" id="1_4nlej"]
+[ext_resource type="Script" uid="uid://bprh42okxxah7" path="res://scripts/restoran.gd" id="1_p27o8"]
+[ext_resource type="PackedScene" uid="uid://burja5o8q04dc" path="res://scenes/pelanggan.tscn" id="2_edgyo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_p27o8"]
+font_size = 40
+font_color = Color(1, 1, 0.05490196, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p27o8"]
+size = Vector2(79, 60)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_4nlej"]
+vertices = PackedVector2Array(-66, 41, 438.03906, 238.96094, -464.03906, 236.03125, -166, 41, -465.95313, -206.11719, -166, -38, 439.95313, -217.85938, -66, -38)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 2, 4, 5), PackedInt32Array(5, 4, 6, 7), PackedInt32Array(6, 1, 0, 7)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-476, -216, -474, 246, 448, 249, 450, -228)])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7tbr"]
+size = Vector2(80, 59)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edgyo"]
+size = Vector2(103, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pt1cp"]
+size = Vector2(41, 40)
+
+[node name="Restoran" type="Node2D" unique_id=1058141239]
+script = ExtResource("1_p27o8")
+pelanggan_scene = ExtResource("2_edgyo")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1845985529]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1807610215]
+
+[node name="LabelSkor" type="Label" parent="CanvasLayer" unique_id=1665839665]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 208.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Skor = 0"
+label_settings = SubResource("LabelSettings_p27o8")
+
+[node name="BarDapur" type="ProgressBar" parent="CanvasLayer" unique_id=1407924843]
+offset_left = 500.0
+offset_top = 200.0
+offset_right = 700.0
+offset_bottom = 227.0
+
+[node name="Dapur" type="Area2D" parent="." unique_id=986663081]
+position = Vector2(120, 0)
+
+[node name="ColorRect" type="ColorRect" parent="Dapur" unique_id=1256901115]
+offset_left = -40.0
+offset_top = -28.0
+offset_right = 40.0
+offset_bottom = 32.0
+color = Color(0.41981313, 0.41981313, 0.41981304, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dapur" unique_id=987224001]
+position = Vector2(-0.5, 2)
+shape = SubResource("RectangleShape2D_p27o8")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=929746234]
+navigation_polygon = SubResource("NavigationPolygon_4nlej")
+metadata/_edit_lock_ = true
+
+[node name="Meja" type="Area2D" parent="NavigationRegion2D" unique_id=1051696738]
+position = Vector2(-118, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="NavigationRegion2D/Meja" unique_id=1063082849]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Meja/StaticBody2D" unique_id=1211529358]
+position = Vector2(2, 0.5)
+shape = SubResource("RectangleShape2D_s7tbr")
+
+[node name="ColorRect" type="ColorRect" parent="NavigationRegion2D/Meja" unique_id=820482422]
+offset_left = -39.0
+offset_top = -29.0
+offset_right = 41.0
+offset_bottom = 31.0
+color = Color(0.38005394, 0.17350817, 0.092037536, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NavigationRegion2D/Meja" unique_id=2110083845]
+position = Vector2(1.5, 1)
+shape = SubResource("RectangleShape2D_edgyo")
+
+[node name="TitikTunggu" type="Marker2D" parent="NavigationRegion2D/Meja" unique_id=1343176251]
+position = Vector2(23, 61)
+
+[node name="TitikSpawn" type="Marker2D" parent="." unique_id=461637572]
+position = Vector2(-443, -127)
+
+[node name="TimerSpawn" type="Timer" parent="." unique_id=970447186]
+wait_time = 3.0
+autostart = true
+
+[node name="Pelayan" type="CharacterBody2D" parent="." unique_id=34517305]
+script = ExtResource("1_4nlej")
+
+[node name="ColorRect" type="ColorRect" parent="Pelayan" unique_id=118681858]
+offset_left = -20.0
+offset_top = -19.0
+offset_right = 20.0
+offset_bottom = 21.0
+color = Color(0.06666667, 0.14509805, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pelayan" unique_id=1207297828]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_pt1cp")
+
+[node name="TitikKeluar" type="Marker2D" parent="." unique_id=275883147]
+position = Vector2(-425, 197)
+
+[connection signal="body_entered" from="Dapur" to="Pelayan" method="_on_dapur_body_entered"]
+[connection signal="body_exited" from="Dapur" to="Pelayan" method="_on_dapur_body_exited"]
+[connection signal="body_entered" from="NavigationRegion2D/Meja" to="Pelayan" method="_on_meja_body_entered"]
+[connection signal="body_exited" from="NavigationRegion2D/Meja" to="Pelayan" method="_on_meja_body_exited"]

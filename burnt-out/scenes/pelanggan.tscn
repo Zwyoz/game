@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://burja5o8q04dc"]
+
+[ext_resource type="Script" uid="uid://caaagjlucwbfy" path="res://scripts/pelanggan.gd" id="1_egyky"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywass"]
+size = Vector2(35, 35)
+
+[node name="Pelanggan" type="CharacterBody2D" unique_id=30857884]
+script = ExtResource("1_egyky")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2012842599]
+offset_left = -16.0
+offset_top = -17.0
+offset_right = 19.0
+offset_bottom = 18.0
+color = Color(0.83506733, 0.038527366, 0.123136096, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=365834256]
+position = Vector2(1.5, 0.5)
+shape = SubResource("RectangleShape2D_ywass")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1554324523]
+path_desired_distance = 10.0
+avoidance_enabled = true
+radius = 15.0
+
+[node name="BarMakan" type="ProgressBar" parent="." unique_id=2049651439]
+visible = false
+offset_left = -19.0
+offset_top = -12.0
+offset_right = 21.0
+offset_bottom = 15.0
+
+[node name="BarKesabaran" type="ProgressBar" parent="." unique_id=42315333]
+offset_left = -22.0
+offset_top = -40.0
+offset_right = 24.0
+offset_bottom = -13.0
+value = 100.0
